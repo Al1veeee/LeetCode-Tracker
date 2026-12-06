@@ -1,28 +1,26 @@
 # LeetCode Progress Tracker
 
-REST API на **Ktor** + **PostgreSQL** для отслеживания прогресса в LeetCode:
-- регистрация и вход (JWT),
-- привязка LeetCode-аккаунта,
-- статистика, паттерны, стрик,
-- цели по решённым задачам.
+REST API для тех, кто готовится к собеседованиям и хочет видеть прогресс по темам. Сервис связывает локальный аккаунт с профилем LeetCode, сохраняет результаты в PostgreSQL и показывает статистику, серии занятий и прогресс по целям.
 
----
+| Шаг | Что получает пользователь | Реализация |
+| --- | --- | --- |
+| Привязать профиль | Данные LeetCode загружаются через GraphQL | [Клиент LeetCode](src/main/kotlin/com/leetcode/tracker/client/LeetCodeGraphqlClient.kt) |
+| Посмотреть прогресс | Статистика по задачам, паттернам и стрику | [Пользовательские маршруты](src/main/kotlin/com/leetcode/tracker/api/UserRoutes.kt) |
+| Задать цель | Расчёт прогресса по сохранённой цели | [Расчёт целей](src/main/kotlin/com/leetcode/tracker/application/GoalProgressCalculator.kt) |
 
-## 1) Что нужно для запуска
+## Быстрый запуск
 
-- **JDK 21+**
-- **Docker / Docker Desktop** (для запуска PostgreSQL и/или всего проекта в контейнерах)
-- **Git** (если будете клонировать репозиторий)
+Понадобятся JDK 21 и Docker Compose. Дистрибутив собирается на компьютере перед сборкой Docker-образа. Из корня репозитория в PowerShell выполните команды ниже.
 
-Проверка версий:
-
-```bash
-java -version
-docker --version
-docker compose version
+```powershell
+.\gradlew.bat installDist
+docker compose up --build
 ```
 
----
+API слушает порт `8080`. Для первого запроса зарегистрируйте пользователя, войдите, а затем используйте выданный JWT для привязки профиля. Ниже приведены команды для Linux и Windows, примеры запросов и параметры конфигурации.
+
+<details>
+<summary>Запуск Docker и локального сервера</summary>
 
 ## 2) Быстрый запуск (всё через Docker)
 
@@ -112,6 +110,8 @@ curl http://localhost:8080/
 ```
 
 ---
+
+</details>
 
 ## 4) Как пользоваться API (пример сценария)
 
